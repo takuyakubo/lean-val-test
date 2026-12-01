@@ -6,3 +6,7 @@ import LeanValTest.Bank.Model
 import LeanValTest.Bank.Spec
 import LeanValTest.Bank.BoundedCheck
 import LeanValTest.Bank.Proof
+import LeanValTest.Approval.Model
+import LeanValTest.Approval.Spec
+import LeanValTest.Approval.BoundedCheck
+import LeanValTest.Approval.Proof
