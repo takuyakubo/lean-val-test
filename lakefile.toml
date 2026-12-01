@@ -1,0 +1,10 @@
+name = "lean-val-test"
+version = "0.1.0"
+defaultTargets = ["LeanValTest", "gencases"]
+
+[[lean_lib]]
+name = "LeanValTest"
+
+[[lean_exe]]
+name = "gencases"
+root = "GenCases"
