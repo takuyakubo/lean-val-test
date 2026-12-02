@@ -13,3 +13,9 @@ lake exe gencases
 echo
 echo "== 3. Python: 再現テスト + 差分テスト =="
 uv run pytest -v
+
+if [ -f .tools/tla2tools.jar ]; then
+  echo
+  echo "== 4. TLA+: TLC でモデル検査（tla/setup.sh 済みの場合のみ）=="
+  ./tla/run_all.sh
+fi

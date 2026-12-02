@@ -72,6 +72,19 @@ C2 では AI がやる部分（Lean への翻訳）も、ここではファイ�
   - Lean が見つけたのは、状態遷移表では見えない **データを含む** 抜け。差し戻しても前回の承認が残り、増額後の申請が 1 人の承認で通ってしまう。
   - Lean で正しさを **証明した** v2 にも、要望とのずれが残る（部長が関わらない高額承認）。Lean は「書いた仕様」しか見ない。
 
+## TLA+ 版との比較
+
+同じ 3 題材を TLA+（モデル検査器 TLC）でも書いた: [`tla/`](tla/)、比較は [docs/04_lean_vs_tla.md](docs/04_lean_vs_tla.md)。
+
+- 見つかるバグと反例トレースは Lean 版と同じ。行数は 1/3〜1/5 程度で、探索器を自分で書く必要もない。
+- TLC が言えるのは「cfg で決めた有限の範囲に反例がない」まで。Lean の `v2_correct` は全入力についての証明。
+- 一方で TLA+ では、活性（「CAS のやり直しはいつか終わる」「審査中の申請はいつか審査を抜ける」）がそのまま検査できる。Lean 版では扱っていない。
+
+```sh
+./tla/setup.sh     # 初回のみ: tla2tools.jar（と、Java がなければ JRE）を .tools/ に取得
+./tla/run_all.sh   # 10 本の検査を実行し、期待どおり反例が出る／出ないかを表示
+```
+
 ## 実行
 
 前提: [elan](https://github.com/leanprover/elan)（Lean 4.36.0 を自動取得）、[uv](https://docs.astral.sh/uv/)。Mathlib は使っていない（ビルドは数秒）。
@@ -116,6 +129,8 @@ LeanValTest/<題材>/
   Proof.lean              ⑤ v1 の反例の証明 / v2 の正しさの証明
 GenCases.lean             ⑥ 差分テスト用の期待値を生成
 cases/                    生成された期待値（JSON）
+tla/                      TLA+ 版（Inventory / Bank (PlusCal) / Approval）と cfg、実行スクリプト
+docs/04_lean_vs_tla.md    Lean と TLA+ の比較
 ```
 
 ## Lean で証明できること・できないこと
